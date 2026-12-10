@@ -1,4 +1,4 @@
-! Some of the content of this file has been produced with the assistance of 
+! Some of the content of this file has been produced with the assistance of
 ! Met Office Github Copilot Business - Claude Sonnet 5.5
 !-----------------------------------------------------------------------------
 ! (c) Crown copyright 2020 Met Office. All rights reserved.
@@ -522,7 +522,7 @@ contains
     real(kind=r_def), intent(inout) :: lake_h_ice_gb(undf_2d)
     real(kind=r_def), intent(inout) :: lake_shape_factor_gb(undf_2d)
     real(kind=r_def), intent(inout) :: lake_g_dt_gb(undf_2d)
-    
+
     real(kind=r_def), intent(in) :: lake_depth_gb(undf_2d)
     real(kind=r_def), intent(in) :: non_lake_frac(undf_2d)
     real(kind=r_def), intent(in) :: surf_ht_flux_lake(undf_2d)
@@ -1006,7 +1006,7 @@ contains
 
     ! FLake:
     allocate(u_s_std_surft(land_pts, ntiles))
-    if ( l_flake_model ) then 
+    if ( l_flake_model ) then
       do l = 1, land_pts
         lake_vars%lake_t_mxl_gb(l) = real(lake_t_mxl_gb(map_2d(1,ainfo%land_index(l))), r_um)
         lake_vars%lake_t_mean_gb(l) = real(lake_t_mean_gb(map_2d(1,ainfo%land_index(l))), r_um)
@@ -1026,24 +1026,24 @@ contains
         lake_vars%coriolis_param_gb(l) = real(two_omega * sin(latitude(map_2d(1,ainfo%land_index(l)))), r_um)
 
         ! calculate mean albedo of the lake tile on model timesteps (daytime only)
-        if (sw_down_surf(map_2d(1,ainfo%land_index(l))) > epsilon(1.0)) then
-          lake_vars%lake_albedo_gb(l) = real(1.0 - (fluxes%sw_surft(l,lake)     &
+        if (sw_down_surf(map_2d(1,ainfo%land_index(l))) > epsilon(1.0_r_def)) then
+          lake_vars%lake_albedo_gb(l) = real(1.0_r_um - (fluxes%sw_surft(l,lake)     &
                / sw_down_surf(map_2d(1,ainfo%land_index(l)))), r_um)
         else
           lake_vars%lake_albedo_gb(l) = 0.0_r_um
         end if
-        
+
         ! set the FLake snow depth, depending on the presence of ice
-        lake_vars%lake_h_snow_gb(l) = 0.0
-        if (lake_vars%lake_h_ice_gb(l) > 0.0) then
+        lake_vars%lake_h_snow_gb(l) = 0.0_r_um
+        if (lake_vars%lake_h_ice_gb(l) > 0.0_r_um) then
           lake_vars%lake_h_snow_gb(l) = progs%snowdepth_surft(l,lake)
         end if
-       
+
         do n = 1, nsurft
           u_s_std_surft(l,n) = real(u_s_std_tile(map_tile(1,ainfo%land_index(l))+n-1), r_um)
         end do
       end do
-     
+
       do i = 1, seg_len
         lake_vars%surf_ht_flux_lake_ij(i,1) = real(surf_ht_flux_lake(map_2d(1,i)), r_um)
       end do
@@ -1201,7 +1201,7 @@ contains
           lake_g_dt_gb(map_2d(1,ainfo%land_index(l))) = real(lake_vars%G_DT_gb(l), r_def)
        end do
     end if
-    
+
     if (.not. associated(soil_moisture_content, empty_real_data) ) then
       do l = 1, land_pts
         soil_moisture_content(map_2d(1,ainfo%land_index(l))) = progs%smc_soilt(l,1)

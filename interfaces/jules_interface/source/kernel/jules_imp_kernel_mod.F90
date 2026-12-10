@@ -1,4 +1,4 @@
-! Some of the content of this file has been produced with the assistance of 
+! Some of the content of this file has been produced with the assistance of
 ! Met Office GitHub Copilot Business - Claude Sonnet 5.5
 !-----------------------------------------------------------------------------
 ! (c) Crown copyright 2022 Met Office. All rights reserved.
@@ -1036,7 +1036,7 @@ contains
       end do
 
       ! FLake
-      if ( l_flake_model ) then 
+      if ( l_flake_model ) then
         do l = 1, land_field
           lake_vars%lake_h_ice_gb(l) = real(lake_h_ice_gb(map_2d(1,ainfo%land_index(l))), r_um)
           lake_vars%non_lake_frac(l) = real(non_lake_frac(map_2d(1,ainfo%land_index(l))), r_um)
@@ -1045,7 +1045,7 @@ contains
           lake_vars%surf_ht_flux_lake_ij(i,1) = real(surf_ht_flux_lake(map_2d(1,i)), r_um)
         end do
       end if
-      
+
       !-----------------------------------------------------------------------
       ! Assuming map_wth(1) points to level 0
       ! and map_w3(1) points to level 1
@@ -1422,7 +1422,6 @@ contains
             surf_ht_flux_lake(map_2d(1,i)) = real(lake_vars%surf_ht_flux_lake_ij(i,1), r_def)
           end do
         end if
-        
 
         ! diagnostics
         if (.not. associated(snomlt_surf_htf, empty_real_data) ) then

@@ -1207,7 +1207,7 @@ contains
 
     if ( l_flake_model ) then
       do l = 1, land_field
-        ! Pass values stored in LFRic to JULES variables: 
+        ! Pass values stored in LFRic to JULES variables:
         lake_vars%lake_t_mxl_gb(l) = real(lake_t_mxl_gb(map_2d(1,ainfo%land_index(l))), r_um)
         lake_vars%lake_t_ice_gb(l) = real(lake_t_ice_gb(map_2d(1,ainfo%land_index(l))), r_um)
         lake_vars%lake_h_ice_gb(l) = real(lake_h_ice_gb(map_2d(1,ainfo%land_index(l))), r_um)
@@ -1216,7 +1216,7 @@ contains
         lake_vars%hcon_lake(l)     = real(hcon_lake(map_2d(1,ainfo%land_index(l))), r_um)
         lake_vars%ts1_lake_gb(l)   = real(ts1_lake_gb(map_2d(1,ainfo%land_index(l))), r_um)
         lake_vars%non_lake_frac(l) = real(non_lake_frac(map_2d(1,ainfo%land_index(l))), r_um)
-        
+
         ! Copy surface temperature from previous timestep to FLake field before
         ! temperature update: (done here to avoid additional prognostic that
         ! needs checkpointing, used in jules_extra)
