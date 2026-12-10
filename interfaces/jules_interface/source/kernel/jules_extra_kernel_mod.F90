@@ -1,3 +1,5 @@
+! Some of the content of this file has been produced with the assistance of 
+! Met Office Github Copilot Business - Claude Sonnet 5.5
 !-----------------------------------------------------------------------------
 ! (c) Crown copyright 2020 Met Office. All rights reserved.
 ! The file LICENCE, distributed with this code, contains details of the terms
@@ -97,7 +99,7 @@ module jules_extra_kernel_mod
          arg_type(GH_FIELD, GH_REAL, GH_READWRITE, ANY_DISCONTINUOUS_SPACE_1), & ! lake_t_mxl_gb
          arg_type(GH_FIELD, GH_REAL, GH_READWRITE, ANY_DISCONTINUOUS_SPACE_1), & ! lake_t_mean_gb
          arg_type(GH_FIELD, GH_REAL, GH_READWRITE, ANY_DISCONTINUOUS_SPACE_1), & ! lake_t_ice_gb
-         arg_type(GH_FIELD, GH_REAL, GH_READ     , ANY_DISCONTINUOUS_SPACE_1), & ! lake_t_snow_gb
+         arg_type(GH_FIELD, GH_REAL, GH_READWRITE, ANY_DISCONTINUOUS_SPACE_1), & ! lake_t_snow_gb
          arg_type(GH_FIELD, GH_REAL, GH_READWRITE, ANY_DISCONTINUOUS_SPACE_1), & ! lake_h_mxl_gb
          arg_type(GH_FIELD, GH_REAL, GH_READWRITE, ANY_DISCONTINUOUS_SPACE_1), & ! lake_h_ice_gb
          arg_type(GH_FIELD, GH_REAL, GH_READWRITE, ANY_DISCONTINUOUS_SPACE_1), & ! lake_shape_factor_gb
@@ -527,6 +529,7 @@ contains
     real(kind=r_def), intent(in) :: hcon_lake(undf_2d)
     real(kind=r_def), intent(in) :: ts1_lake_gb(undf_2d)
     real(kind=r_def), intent(in) :: u_s_std_tile(undf_tile)
+    real(kind=r_def), intent(in) :: latitude(undf_2d)
 
     ! Local variables for the kernel
     integer(kind=i_def) :: i, j, n, i_snow, m, l

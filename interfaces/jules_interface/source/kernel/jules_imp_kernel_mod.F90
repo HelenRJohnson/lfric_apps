@@ -1,3 +1,5 @@
+! Some of the content of this file has been produced with the assistance of 
+! Met Office GitHub Copilot Business - Claude Sonnet 5.5
 !-----------------------------------------------------------------------------
 ! (c) Crown copyright 2022 Met Office. All rights reserved.
 ! The file LICENCE, distributed with this code, contains details of the terms
@@ -38,7 +40,7 @@ module jules_imp_kernel_mod
   !>
   type, public, extends(kernel_type) :: jules_imp_kernel_type
     private
-    type(arg_type) :: meta_args(88) = (/                                          &
+    type(arg_type) :: meta_args(91) = (/                                          &
          arg_type(GH_SCALAR, GH_INTEGER, GH_READ),                                &! outer
          arg_type(GH_SCALAR, GH_INTEGER, GH_READ),                                &! loop
          arg_type(GH_FIELD,  GH_REAL,    GH_READ,      W3),                       &! wetrho_in_w3
